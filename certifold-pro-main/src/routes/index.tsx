@@ -252,32 +252,22 @@ function HomePage() {
     let verifyYOffset = null as null | number;
     try {
       if (node) {
-        console.log('[PDF] node found, querying .verify-id element...');
         const verifyEl = node.querySelector('.verify-id') as HTMLElement | null;
-        console.log('[PDF] verifyEl:', verifyEl);
         if (verifyEl) {
           const rect = verifyEl.getBoundingClientRect();
           const parentRect = node.getBoundingClientRect();
-          console.log('[PDF] verifyEl rect:', { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right, height: rect.height });
-          console.log('[PDF] parentRect:', { top: parentRect.top, bottom: parentRect.bottom, height: parentRect.height });
           // Use the bottom edge of the verify element (closest to baseline in layout)
           const yBottomInPreview = rect.bottom - parentRect.top;
-          console.log('[PDF] yBottomInPreview (DOM px):', yBottomInPreview);
           // Map the preview pixel position into the design canvas coordinate system
           // by scaling from the rendered preview height to the design height.
           verifyYOffset = (yBottomInPreview / parentRect.height) * height;
-          console.log('[PDF] verifyYOffset (canvas Y, mapped):', verifyYOffset);
         } else {
           // Element not found — leave verifyYOffset null so fallback will be used
-          console.log('[PDF] .verify-id element NOT found, will use fallback');
           verifyYOffset = null;
         }
-      } else {
-        console.log('[PDF] node is null/undefined');
       }
     } catch (e) {
       // On error leave verifyYOffset null so fallback is used
-      console.log('[PDF] Error during querySelector/measurement:', e);
       verifyYOffset = null;
     }
 
@@ -305,11 +295,9 @@ function HomePage() {
       const descent = metrics.actualBoundingBoxDescent ?? (fontSizePx * 0.12);
       ctx.restore();
       const yBaseline = verifyYOffset - descent;
-      console.log('[PDF] Using calculated Y: descent=', descent, 'yBaseline=', yBaseline);
-      drawVerifyId(ctx, previewData.verificationId, width / 2, yBaseline, width * 0.0095 * 0.18);
+      drawVerifyId(ctx, previewData.verificationId, width / 2, yBaseline - 6, width * 0.0095 * 0.18);
     } else {
       // fallback only used when element cannot be found or an error occurred
-      console.log('[PDF] Using FALLBACK Y: height * 0.9783 =', height * 0.9783);
       drawVerifyId(ctx, previewData.verificationId, width / 2, height * 0.9783, width * 0.0095 * 0.18);
     }
     return canvas;
