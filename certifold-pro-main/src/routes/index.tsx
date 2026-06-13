@@ -404,7 +404,7 @@ function HomePage() {
       <header className="border-b bg-background">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <div>
-            <h1 className="text-xl font-bold tracking-tight">ProvatSoft Certificate System</h1>
+            <h1 className="text-xl font-bold tracking-tight">ProvatSoft Ecosystem | Certificate Ledger</h1>
             <p className="text-xs text-muted-foreground">Generate & verify official credentials</p>
           </div>
           <Badge variant="secondary" className="gap-1">
